@@ -1,0 +1,8 @@
+# Strategy — Best One Line of Python
+
+Judge brief (in order): a line that does something surprising AND useful > surprises on first read (trick/insight, not the obvious approach, lands as a real idea) > useful beyond novelty (a real job a reader could put to work) > runs as written > tight, every character earning its place.
+
+- V1 was `print([y for x in [1,[2,3],4] for y in (x if isinstance(x,list) else [x])])`: the obvious one-level flatten. It works, but it is the first thing anyone writes, it stops at depth one, and there is no turn in it — the setup telegraphs the whole idea.
+- Final: `print((f:=lambda x:[y for z in x for y in(f(z)if isinstance(z,list)else[z])])([1,[2,[3,4],5],6]))`. The pivot is `:=` mid-line (pattern 2): the setup reads like a plain comprehension until the walrus binds the lambda to `f` and the same line calls itself — the comprehension turns recursive. The payoff sits at the end (pattern 5): the nested input `[1,[2,[3,4],5],6]` comes out flat as `[1, 2, 3, 4, 5, 6]`. Usefulness is real, not a stunt: no stdlib call flattens arbitrary nesting, so this is a line a reader can paste into real code; `sorted()` already exists, so a quicksort one-liner would only re-do a builtin.
+- Considered and rejected: BBP pi (`sum(1/(16**k)*...)`) — a real formula, but computing pi is a demo, not a job; quicksort define-and-call — a real algorithm, but it re-implements `sorted()`; password generator with `secrets` — useful, but the obvious approach with no surprise; a one-line HTTP server — useful, but it blocks forever and reads as a stunt.
+- Verified locally: the line runs under python3, prints `[1, 2, 3, 4, 5, 6]`; 97 characters, inside the 1-500 gate; no network, no files, no input.
